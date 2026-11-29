@@ -166,3 +166,23 @@ ul {
   margin-top: 3px;
   margin-bottom: 3px;
 }
+
+.weather-page {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.weather-window {
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-window select {
+  margin-top: 10px;
+  width: 300px;
+}
+
+.weather-page div {
+  margin-right: 20px;
+}

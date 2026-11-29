@@ -3,11 +3,21 @@ import { Sketch } from "./p5/Sketch.jsx";
 
 export default function Weather() {
 
-
-    const [ city, setCity ] = useState("");
     const [ weatherData, setWeatherData ] = useState();
     const [ locations, setLocations ] = useState([]);
-    const elemRef = useRef(null);
+
+    const [isAboutOn, setIsAboutOn] = useState(false);
+
+    function About() {
+
+        return (
+            <>
+                <p>
+                    Using geolocation and weather data APIs, I can retrieve the current weather information for different locations. With it, I then attempt to make a simple representation of the weather conditions. The animation elements' properties change in relation to the data.
+                </p>
+            </>
+        )
+    }
 
     useEffect(() => {
 
@@ -50,15 +60,15 @@ export default function Weather() {
 
                 <div className="weather-param-section">
                     <p>current time: </p>
-                    <p> {weatherData.currtime.toISOString()}</p>
+                    <p> {weatherData.currtime.toISOString().substring(11, 19)}</p>
                 </div>
                 <div className="weather-param-section">
                     <p>sunrise: </p>
-                    <p> {weatherData.sunrise.toISOString()}</p>
+                    <p> {weatherData.sunrise.toISOString().substring(11, 19)}</p>
                 </div>
                 <div className="weather-param-section">
                     <p>sunset: </p>
-                    <p> {weatherData.sunset.toISOString()}</p>
+                    <p> {weatherData.sunset.toISOString().substring(11, 19)}</p>
                 </div>
                 
                 
@@ -71,7 +81,6 @@ export default function Weather() {
 
         let res = await fetch("/api/weather/locations");
         const data = await res.json();
-        console.log("testing locations api");
 
         const orderedLoc = data.data.sort((a, b) =>
             a.capital.localeCompare(b.capital)
@@ -82,8 +91,6 @@ export default function Weather() {
 
     async function getWeatherData(selCity) {
 
-        console.log("testing selection");
-        console.log(selCity);
         const coordinatesResponse = await fetch(`/api/weather/coordinates/${selCity}`);
         const coordinatesData = await coordinatesResponse.json();
         const {lat, lon} = {
@@ -110,8 +117,8 @@ export default function Weather() {
                 deg: resWeatherData.wind.deg
             },
             currtime: getLocalTime(resWeatherData.timezone),
-            sunrise: new Date(resWeatherData.sys.sunrise * 1000),
-            sunset: new Date(resWeatherData.sys.sunset * 1000)
+            sunrise: getLocalTime(resWeatherData.timezone, resWeatherData.sys.sunrise * 1000),
+            sunset: getLocalTime(resWeatherData.timezone, resWeatherData.sys.sunset * 1000)
         }
 
         filteredData.rain = resWeatherData.rain ? resWeatherData.rain["1h"] : null;
@@ -124,18 +131,26 @@ export default function Weather() {
         setWeatherData(filteredData);
     }
 
-    function getLocalTime(timezone) {
-        const utc = Date.now();
-
+    function getLocalTime(timezone, timestamp = Date.now()) {
         const localTime = new Date(
-            utc + timezone * 1000
+            timestamp + timezone * 1000
         );
+
         return localTime;
     }
 
     return (
-        <div className = "weather-page">
-            <p>Testing Weather</p>
+        <div className="weather-window">
+            <p>Displaying weather data. Try diferent locationsr</p>
+
+            <a 
+                href=""
+                onClick={(e) => {
+                    e.preventDefault()
+                    setIsAboutOn(!isAboutOn);
+                }}
+            >About</a>
+            {isAboutOn && About()}
             
             <select 
                 name="locations" 
@@ -143,7 +158,6 @@ export default function Weather() {
                 onChange={async (e) => {
 
                         let sel = e.target.value;
-                        setCity(sel); 
                         await getWeatherData(sel);
                     }                    
                         
@@ -156,8 +170,22 @@ export default function Weather() {
                 }
             })}
             </select>
-            {weatherData && displayData()}
-            <Sketch />
+
+            <div className = "weather-page">
+                <div
+                    style={{ 
+                        marginTop: "10px",
+                        marginBottom: "10px" 
+                    }}
+                >
+                    <Sketch
+                        weatherData = {weatherData}
+                    />
+                </div>
+                <div className="weather-info">
+                    {weatherData && displayData()}
+                </div>
+            </div>
         </div>
     )
 }
