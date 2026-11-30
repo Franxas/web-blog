@@ -141,7 +141,7 @@ export default function Weather() {
 
     return (
         <div className="weather-window">
-            <p>Displaying weather data. Try diferent locationsr</p>
+            <p>Displaying weather data. Try diferent locations</p>
 
             <a 
                 href=""
