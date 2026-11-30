@@ -5,7 +5,7 @@ export default function Exercises() {
 
     return (
         <>
-            <p style={{ fontStyle: "italic" }}>These are a form of experimentation and practice. Every week (whenever possible) I come up with a small simple project and challenge my self to develop it. The goal is to try out diferent things and get familiar with tools. Also, despite these being very basic, not to ambitious projects, I'm hopefull they'll one day serve as good starting points for more interesting ideias.</p>
+            <p style={{ fontStyle: "italic" }}>These are a form of experimentation and practice. The goal is to try out diferent things and get familiar with tools. Also, despite these being very basic, not to ambitious projects, I'm hopefull they'll one day serve as good starting points for more interesting ideias.</p>
             <div>
                 <ul>
                     <li>
