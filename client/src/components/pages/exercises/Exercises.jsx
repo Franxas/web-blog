@@ -33,6 +33,11 @@ export default function Exercises() {
                             to="/exercises/weather"
                         >Weather</NavLink>
                     </li>
+                    <li>
+                        <NavLink 
+                            to="/exercises/3rd"
+                        >3rd person view</NavLink>
+                    </li>
                 </ul>
             </div>
         </>

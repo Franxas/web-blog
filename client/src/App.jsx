@@ -16,16 +16,23 @@ import Editor from "./components/pages/exercises/Editor/Editor.jsx"
 import GUIRoom from "./components/pages/exercises/Simple Gui/GUIRoom.jsx"
 import MagicOctDemo from "./components/pages/exercises/Magic Octagon/Demo.jsx"
 import Weather from "./components/pages/exercises/Weather/Weather.jsx"
+import ThirdHome from "./components/pages/exercises/3rd/ThirdHome.jsx"
+import ThirdPlayer from "./components/pages/exercises/3rd/ThirdPlayer.jsx"
 
 import './App.css'
 import { BrowserRouter, Routes, Route } from "react-router";
+import { useState } from "react";
 
 function App() {
+
+  const [ gameOn, setGameOn ] = useState(false);
 
   return (
       <>
         <BrowserRouter>
           <Header />
+
+          {gameOn && <ThirdPlayer gameOn = {gameOn} />}
         
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -39,6 +46,7 @@ function App() {
             <Route path="exercises/guiroom" element={<GUIRoom />} />
             <Route path="exercises/magicoctagon" element={<MagicOctDemo />} />
             <Route path="exercises/weather" element={<Weather />} />
+            <Route path="exercises/3rd" element={<ThirdHome setGameOn = {setGameOn} />} />
 
             
             <Route path="admin/login" element={<LoginPage />} />
