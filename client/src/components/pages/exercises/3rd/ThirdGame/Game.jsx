@@ -1,6 +1,9 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
+import { Player } from "./Player.js";
+import { HTMLElement } from "./HTMLElement.js";
+
 export default function ThirdPlayer(props) {
 
     const elemRef = useRef(null);
@@ -31,10 +34,8 @@ export default function ThirdPlayer(props) {
 
         const sketch = (p) => {
 
-            let x = 0;
-            let y = 0;
-            const speed = 2;
-            const radius = 15;
+            let player;
+            let htmlElement;
 
             p.setup = () => {
             
@@ -48,36 +49,23 @@ export default function ThirdPlayer(props) {
                 p.canvas.style.left = "0";
                 p.canvas.style.zIndex = "9999";
                 p.canvas.style.pointerEvents = "none";
+
+                player = new Player(p);
+                htmlElement = new HTMLElement(p, elements.current[6]);
                 
             };
 
             p.draw = () => {
 
                 p.clear();
-                
-                // WASD movement
-                if (p.keyIsDown(87)) y -= speed; // W
-                if (p.keyIsDown(83)) y += speed; // S
-                if (p.keyIsDown(65)) x -= speed; // A
-                if (p.keyIsDown(68)) x += speed; // D
-
-                // Keep player inside window
-                x = p.constrain(
-                    x,
-                    0 + radius,
-                    p.width - radius
-                );
-
-                y = p.constrain(
-                    y,
-                    0 + radius,
-                    p.height - radius
-                );
-
                 // Draw player
-                p.noStroke();
-                p.fill(255, 60, 60);
-                p.circle(x, y, radius * 2);
+                player.update();
+
+                if (htmlElement) {
+                    htmlElement.display();
+                }
+
+                
             };
 
             p.windowResized = () => {
@@ -92,10 +80,20 @@ export default function ThirdPlayer(props) {
 
 
                     console.log("pressed z");
-                    //console.log(elements);
-                    elements.current[1]?.click();
+                    elements.current[2]?.click();
 
                 }
+
+                if (p.key === "x") {
+
+                    console.log(elements);
+                    console.log("elm pos:")
+                    console.log(elements.current[6]?.getBoundingClientRect());
+                    htmlElement = new HTMLElement(p, elements.current[2]);
+
+                }
+
+                
             }
 
         };

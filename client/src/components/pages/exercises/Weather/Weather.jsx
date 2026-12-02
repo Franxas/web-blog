@@ -102,12 +102,9 @@ export default function Weather() {
         const resWeather = await fetch(`/api/weather/data/${lat}/${lon}`)
         const resWeatherJson = await resWeather.json();
         const resWeatherData = resWeatherJson.data;
-        console.log("testing fetching weather data")
-        console.log(resWeatherData);
+
         resWeatherData.main.temp -= 273.15;
         resWeatherData.main.temp = Math.round(resWeatherData.main.temp)
-
-        
 
         const filteredData = {
             temp: resWeatherData.main.temp,
@@ -123,10 +120,6 @@ export default function Weather() {
 
         filteredData.rain = resWeatherData.rain ? resWeatherData.rain["1h"] : null;
         filteredData.snow = resWeatherData.snow ? resWeatherData.snow["1h"] : null;
-
-        console.log("filtered data: ")
-        console.log(filteredData);
-
 
         setWeatherData(filteredData);
     }

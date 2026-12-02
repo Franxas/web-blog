@@ -37,7 +37,7 @@ export function Sketch(props) {
             p.setup = () => {
                 const canvas = p.createCanvas(300, 300);
                 canvas.parent(parent);
-                p.frameRate(50);
+                p.frameRate(30);
 
                 let isDayTime = (
                     weatherData.currtime > weatherData.sunrise &&
@@ -79,8 +79,7 @@ export function Sketch(props) {
                 // clouds
                 let cloudsAmt;
                 cloudsAmt = Math.ceil(p.map(weatherData.clouds, 0, 100, 1, 30, true));
-                console.log("clouds");
-                console.log(cloudsAmt);
+                
                 for (let i = 0; i < cloudsAmt; i++) {
                     clouds.push(new Cloud(p, world, wind, weatherData.rain, weatherData.snow));
                 }
@@ -136,9 +135,6 @@ export function Sketch(props) {
                     x: Math.sin(direction) * strength,
                     y: -Math.cos(direction) * strength
                 };
-
-                console.log("testing wind");
-                console.log(res);
 
                 return res;
             }
