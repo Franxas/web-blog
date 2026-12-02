@@ -31,7 +31,7 @@ export default function Header(props) {
             >Projects</NavLink>
 
             <NavLink 
-                to="/exercises" 
+                to="/wc" 
                 style={({isActive}) => {
                     return{
                         color: isActive ? "#6b6375" : "black"

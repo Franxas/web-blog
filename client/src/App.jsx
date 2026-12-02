@@ -39,14 +39,14 @@ function App() {
             <Route path="/entries" element={<EntriesPage />} />
             <Route path="/entries/:id" element={<EntryPreviewPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/exercises" element={<Exercises />} />
+            <Route path="/wc" element={<Exercises />} />
 
-            <Route path="exercises/wspainter" element={<WSPainter />} />
-            <Route path="exercises/editor" element={<Editor />} />
-            <Route path="exercises/guiroom" element={<GUIRoom />} />
-            <Route path="exercises/magicoctagon" element={<MagicOctDemo />} />
-            <Route path="exercises/weather" element={<Weather />} />
-            <Route path="exercises/3rd" element={<ThirdHome setGameOn = {setGameOn} />} />
+            <Route path="wc/wspainter" element={<WSPainter />} />
+            <Route path="wc/editor" element={<Editor />} />
+            <Route path="wc/guiroom" element={<GUIRoom />} />
+            <Route path="wc/magicoctagon" element={<MagicOctDemo />} />
+            <Route path="wc/weather" element={<Weather />} />
+            <Route path="wc/3rd" element={<ThirdHome setGameOn = {setGameOn} />} />
 
             
             <Route path="admin/login" element={<LoginPage />} />

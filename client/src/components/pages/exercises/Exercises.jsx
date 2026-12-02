@@ -10,32 +10,32 @@ export default function Exercises() {
                 <ul>
                     <li>
                         <NavLink 
-                            to="/exercises/wspainter"
+                            to="/wc/wspainter"
                         >WS Painter</NavLink>
                     </li>
                     <li>
                         <NavLink 
-                            to="/exercises/editor"
+                            to="/wc/editor"
                         >Text Editor</NavLink>
                     </li>
                     <li>
                         <NavLink 
-                            to="/exercises/guiroom"
+                            to="/wc/guiroom"
                         >Simple GUIs</NavLink>
                     </li>
                     <li>
                         <NavLink 
-                            to="/exercises/magicoctagon"
+                            to="/wc/magicoctagon"
                         >Magic Octagon</NavLink>
                     </li>
                     <li>
                         <NavLink 
-                            to="/exercises/weather"
+                            to="/wc/weather"
                         >Weather</NavLink>
                     </li>
                     {/* <li>
                         <NavLink 
-                            to="/exercises/3rd"
+                            to="/wc/3rd"
                         >3rd person view</NavLink>
                     </li> */}
                 </ul>
